@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulado de Astronomia - E.E. Wanda Mascagni de Sá</title>
+    <style>
+        :root {
+            --primary-color: #1a237e;
+            --secondary-color: #3949ab;
+            --accent-color: #ff6f00;
+            --light-color: #e8eaf6;
+            --dark-color: #0d1430;
+            --correct-color: #4caf50;
+            --incorrect-color: #f44336;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f5f5;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        .school-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            margin-bottom: 15px;
+        }
+        
+        .school-name {
+            font-size: 1.4rem;
+            font-weight: bold;
+        }
+        
+        .student-info {
+            background-color: rgba(255, 255, 255, 0.15);
+            padding: 15px;
+            border-radius: 8px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        
+        .info-group {
+            display: flex;
+            flex-direction: column;
+            min-width: 180px;
+        }
+        
+        label {
+            font-size: 0.85rem;
+            margin-bottom: 5px;
+        }
+        
+        select, input {
+            padding: 8px;
+            border: none;
+            border-radius: 4px;
+            background-color: white;
+        }
+        
+        .time-card {
+            display: flex;
+            align-items: center;
+            background-color: rgba(255, 255, 255, 0.2);
+            padding: 10px 15px;
+            border-radius: 8px;
+            margin-top: 10px;
+        }
+        
+        .time-icon {
+            font-size: 2rem;
+            margin-right: 10px;
+        }
+        
+        .instructions {
+            background-color: var(--light-color);
+            padding: 15px;
+            border-radius: 8px;
+            margin: 20px 0;
+            border-left: 5px solid var(--accent-color);
+        }
+        
+        .question-container {
+            background-color: white;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 25px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+            position: relative;
+            border-bottom: 3px solid white;
+        }
+        
+        .question-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .question-number {
+            font-weight: bold;
+            color: var(--primary-color);
+            font-size: 1.2rem;
+        }
+        
+        .timer {
+            background-color: var(--light-color);
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+        }
+        
+        .timer-icon {
+            margin-right: 5px;
+        }
+        
+        .question-text {
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+        }
+        
+        .options {
+            display: grid;
+            grid-gap: 12px;
+        }
+        
+        .option {
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .option:hover {
+            background-color: #f9f9f9;
+            border-color: #ccc;
+        }
+        
+        .option.selected {
+            background-color: var(--light-color);
+            border-color: var(--primary-color);
+        }
+        
+        .submit-container {
+            text-align: center;
+            margin-top: 30px;
+        }
+        
+        .submit-btn {
+            background: linear-gradient(135deg, var(--secondary-color), var(--primary-color));
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 30px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+        }
+        
+        .results {
+            display: none;
+            text-align: center;
+            padding: 30px;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            margin-top: 20px;
+        }
+        
+        .score {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            margin: 15px 0;
+        }
+        
+        .feedback {
+            margin-top: 20px;
+            font-size: 1.1rem;
+        }
+        
+        @media (max-width: 768px) {
+            .student-info {
+                flex-direction: column;
+            }
+            
+            .school-info {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="school-info">
+                <div class="school-name">E.E. WANDA MASCAGNI DE SÁ</div>
+                <div class="date-time" id="currentDateTime"></div>
+            </div>
+            
+            <div class="student-info">
+                <div class="info-group">
+                    <label for="studentName">NOME:</label>
+                    <select id="studentName" onchange="updateStudentInfo()">
+                        <option value="">Selecione seu nome</option>
+                        <optgroup label="8ºANO A">
+                            <option value="2">ANA BEATRIZ RODRIGUES OLIVEIRA</option>
+                            <option value="3">ANA CLARA SOUSA DA COSTA</option>
+                            <option value="4">ANA VICTORIA RAGACINI DE OLIVEIRA</option>
+                            <option value="5">ARTHUR DAVI DE SOUZA FERNANDES</option>
+                            <option value="6">EDUARDA ALVES DE SOUZA</option>
+                            <option value="7">EMANUEL ALVES OLIVEIRA</option>
+                            <option value="8">ESTHER CRISTINE SILVA RIBEIRO</option>
+                            <option value="9">EVELLYN YASMIN TAVARES SILVA</option>
+                            <option value="10">FELIPE DE SOUZA RODRIGUES</option>
+                            <option value="11">FERNANDA POLACHINI MAYER GOMES MARQUES</option>
+                            <option value="12">GEOVANNA VITORIA ROCHA ABDALA</option>
+                            <option value="15">GUSTAVO AUGUSTO TOMBOLO REIS</option>
+                            <option value="16">HENRIQUE ROCHA CARVALHAL</option>
+                            <option value="17">IGOR MARTINS PEREIRA</option>
+                            <option value="18">IZABELLY VITORIA DE CARVALHO RODRIGUES SETH</option>
+                            <option value="21">KAROLAYNE DOS SANTOS BISSORNIA</option>
+                            <option value="22">KAUANNY APARECIDA MALAQUIAS LIMA</option>
+                            <option value="23">KÉTHILY NAYARA DA SILVA</option>
+                            <option value="25">LAVINIA PEREIRA DE SOUZA</option>
+                            <option value="26">LIVIA PEREIRA DE SOUZA</option>
+                            <option value="27">LOHRAN ROMUALDO MENDES DA SILVA</option>
+                            <option value="28">LUIS MIGUEL GONCALVES DA SILVA</option>
+                            <option value="29">MARCELA ROBERTO DE OLIVEIRA</option>
+                            <option value="31">MATHEUS TURCHETTO</option>
+                            <option value="32">OMRAN RASEKH</option>
+                            <option value="33">PRISCILLA VITORIA MENDES DE OLIVEIRA</option>
+                            <option value="36">SARAH VITORIA ALVES OLIVEIRA</option>
+                            <option value="37">YURI GABRIEL DE MORAES PONGOLINO</option>
+                            <option value="38">ZAYN AL ABIDIN RASULI</option>
+                            <option value="39">ARTHUR COHEN BARRETO</option>
+                            <option value="40">ISABELLA DOS SANTOS SALDANHA</option>
+                            <option value="41">MIGUEL MARTINS DE ASSIS</option>
+                            <option value="42">ALICE CARVALHO</option>
+                            <option value="43">AMANDA PASSOS DE ALMEIDA</option>
+                            <option value="44">ANA JULIA MENEZES DA SILVA</option>
+                        </optgroup>
+                        <optgroup label="8ºANO B">
+                            <option value="2">ANA CLARA GONCALVES TORRES LOYOLA</option>
+                            <option value="3">ANNA BEATRIZ SANTIAGO DA SILVA</option>
+                            <option value="6">ELIAS SILVA DE LIMA</option>
+                            <option value="7">EVERTON HENRIQUE CARMO RODRIGUES</option>
+                            <option value="9">GABRIELA VITORIA SEVERA LINS</option>
+                            <option value="12">JULIO CESAR ALVES DOS SANTOS</option>
+                            <option value="14">LUAN VENITES BALBINO</option>
+                            <option value="17">MARIA EDUARDA FELIX DA SILVA</option>
+                            <option value="18">MONIQUE RIJO COSTA</option>
+                            <option value="19">MUNIQUE CRISTINA LUCAS</option>
+                            <option value="20">NICOLAS PENTEADO</option>
+                            <option value="23">PAULO CELSO DA COSTA JUNIOR</option>
+                            <option value="24">PEDRO HENRIQUE CARLOS LIMA</option>
+                            <option value="25">PEDRO HENRIQUE MORAIS AMORIM</option>
+                            <option value="27">PIETRO RODRIGUES MIRANDA</option>
+                            <option value="28">RAPHAELLY APARECIDA MARINHO DE OLIVEIRA</option>
+                            <option value="29">RENAN LEANDRO RODRIGUES VICENTE</option>
+                            <option value="33">WENDELL RAFAEL DE JESUS LESSA</option>
+                            <option value="34">WILHAN KENJI ANTONIO</option>
+                            <option value="40">JENNYFER VITORIA BASILIO GOMES</option>
+                            <option value="41">THAYNA SEABRA DE OLIVEIRA DO NASCIMENTO</option>
+                            <option value="44">BRYAN ALVES NOGUEIRA</option>
+                            <option value="46">SOPHIA MENEZES DE ARAUJO</option>
+                            <option value="47">VITORIA MENEZES BRANDAO</option>
+                            <option value="49">LORENA ALEXANDRE SANTOS DA SILVA</option>
+                            <option value="50">MANUELLA DE MORAES SOUZA</option>
+                            <option value="51">VITORIA JOLIE RODRIGUES RAPOSO</option>
+                        </optgroup>
+                    </select>
+                </div>
+                
+                <div class="info-group">
+                    <label for="studentNumber">Nº:</label>
+                    <input type="text" id="studentNumber" readonly>
+                </div>
+                
+                <div class="info-group">
+                    <label for="studentClass">SÉRIE:</label>
+                    <input type="text" id="studentClass" readonly>
+                </div>
+            </div>
+            
+            <div class="time-card" id="timeCard">
+                <div class="time-icon" id="timeIcon">☀️</div>
+                <div class="time-text">
+                    <div id="periodText">Bom dia!</div>
+                    <div id="periodDescription">Você está realizando esta atividade pela manhã.</div>
+                </div>
+            </div>
+        </header>
+        
+        <div class="instructions">
+            <h3>Instruções:</h3>
+            <p>Esta atividade contém 10 questões de múltipla escolha sobre Astronomia, baseadas nas aulas 1 à 11.</p>
+            <p>Leia atentamente cada enunciado e selecione a alternativa correta. Cada questão possui um cronômetro que será ativado quando você começar a respondê-la.</p>
+            <p>Você só poderá realizar esta atividade uma vez. Após enviar suas respostas, sua nota será registrada automaticamente.</p>
+        </div>
+        
+        <div id="questions-container">
+            <!-- As questões serão inseridas aqui via JavaScript -->
+        </div>
+        
+        <div class="submit-container">
+            <button class="submit-btn" onclick="submitAnswers()">Enviar Respostas</button>
+        </div>
+        
+        <div class="results" id="results">
+            <h2>Resultado do Simulado</h2>
+            <div class="score" id="score">0/10</div>
+            <p id="feedbackMessage">Parabéns por completar o simulado!</p>
+            <div class="feedback" id="detailedFeedback"></div>
+        </div>
+    </div>
+
+    <script>
+        // Dados dos alunos
+        const students = {
+            "8ºANO A": {
+                "2": "ANA BEATRIZ RODRIGUES OLIVEIRA",
+                "3": "ANA CLARA SOUSA DA COSTA",
+                "4": "ANA VICTORIA RAGACINI DE OLIVEIRA",
+                "5": "ARTHUR DAVI DE SOUZA FERNANDES",
+                "6": "EDUARDA ALVES DE SOUZA",
+                "7": "EMANUEL ALVES OLIVEIRA",
+                "8": "ESTHER CRISTINE SILVA RIBEIRO",
+                "9": "EVELLYN YASMIN TAVARES SILVA",
+                "10": "FELIPE DE SOUZA RODRIGUES",
+                "11": "FERNANDA POLACHINI MAYER GOMES MARQUES",
+                "12": "GEOVANNA VITORIA ROCHA ABDALA",
+                "15": "GUSTAVO AUGUSTO TOMBOLO REIS",
+                "16": "HENRIQUE ROCHA CARVALHAL",
+                "17": "IGOR MARTINS PEREIRA",
+                "18": "IZABELLY VITORIA DE CARVALHO RODRIGUES SETH",
+                "21": "KAROLAYNE DOS SANTOS BISSORNIA",
+                "22": "KAUANNY APARECIDA MALAQUIAS LIMA",
+                "23": "KÉTHILY NAYARA DA SILVA",
+                "25": "LAVINIA PEREIRA DE SOUZA",
+                "26": "LIVIA PEREIRA DE SOUZA",
+                "27": "LOHRAN ROMUALDO MENDES DA SILVA",
+                "28": "LUIS MIGUEL GONCALVES DA SILVA",
+                "29": "MARCELA ROBERTO DE OLIVEIRA",
+                "31": "MATHEUS TURCHETTO",
+                "32": "OMRAN RASEKH",
+                "33": "PRISCILLA VITORIA MENDES DE OLIVEIRA",
+                "36": "SARAH VITORIA ALVES OLIVEIRA",
+                "37": "YURI GABRIEL DE MORAES PONGOLINO",
+                "38": "ZAYN AL ABIDIN RASULI",
+                "39": "ARTHUR COHEN BARRETO",
+                "40": "ISABELLA DOS SANTOS SALDANHA",
+                "41": "MIGUEL MARTINS DE ASSIS",
+                "42": "ALICE CARVALHO",
+                "43": "AMANDA PASSOS DE ALMEIDA",
+                "44": "ANA JULIA MENEZES DA SILVA"
+            },
+            "8ºANO B": {
+                "2": "ANA CLARA GONCALVES TORRES LOYOLA",
+                "3": "ANNA BEATRIZ SANTIAGO DA SILVA",
+                "6": "ELIAS SILVA DE LIMA",
+                "7": "EVERTON HENRIQUE CARMO RODRIGUES",
+                "9": "GABRIELA VITORIA SEVERA LINS",
+                "12": "JULIO CESAR ALVES DOS SANTOS",
+                "14": "LUAN VENITES BALBINO",
+                "17": "MARIA EDUARDA FELIX DA SILVA",
+                "18": "MONIQUE RIJO COSTA",
+                "19": "MUNIQUE CRISTINA LUCAS",
+                "20": "NICOLAS PENTEADO",
+                "23": "PAULO CELSO DA COSTA JUNIOR",
+                "24": "PEDRO HENRIQUE CARLOS LIMA",
+                "25": "PEDRO HENRIQUE MORAIS AMORIM",
+                "27": "PIETRO RODRIGUES MIRANDA",
+                "28": "RAPHAELLY APARECIDA MARINHO DE OLIVEIRA",
+                "29": "RENAN LEANDRO RODRIGUES VICENTE",
+                "33": "WENDELL RAFAEL DE JESUS LESSA",
+                "34": "WILHAN KENJI ANTONIO",
+                "40": "JENNYFER VITORIA BASILIO GOMES",
+                "41": "THAYNA SEABRA DE OLIVEIRA DO NASCIMENTO",
+                "44": "BRYAN ALVES NOGUEIRA",
+                "46": "SOPHIA MENEZES DE ARAUJO",
+                "47": "VITORIA MENEZES BRANDAO",
+                "49": "LORENA ALEXANDRE SANTOS DA SILVA",
+                "50": "MANUELLA DE MORAES SOUZA",
+                "51": "VITORIA JOLIE RODRIGUES RAPOSO"
+            }
+        };
+
+        // Banco de questões (exemplos para 10 temas)
+        const questionsBank = [
+            // Aula 1: Introdução à Astronomia
+            {
+                theme: "Introdução à Astronomia",
+                question: "Um grupo de estudantes está analisando como diferentes civilizações antigas utilizavam a astronomia. Eles observam que os maias desenvolveram um calendário extremamente preciso, enquanto os egípcios alinhavam suas pirâmides com estrelas específicas. Qual característica comum a essas civilizações explica o desenvolvimento de conhecimentos astronômicos avançados?",
+                options: [
+                    "A necessidade de prever eventos climáticos para atividades agrícolas",
+                    "O desejo de explorar o espaço e colonizar outros planetas",
+                    "A crença de que a Terra era o centro do universo",
+                    "A influência de visitantes extraterrestres que compartilharam conhecimentos"
+                ],
+                correctIndex: 0,
+                explanation: "Civilizações antigas como maias e egípcios desenvolveram conhecimentos astronômicos principalmente para orientar atividades agrícolas, rituais religiosos e calendários, observando os ciclos celestes para prever estações e eventos importantes para sua sobrevivência."
+            },
+            // Aula 2: Movimentos da Terra
+            {
+                theme: "Movimentos da Terra",
+                question: "Um agricultor observa que as sombras projetadas pelas plantas em sua horta variam ao longo do dia e também ao longo do ano. Ele nota que no verão, ao meio-dia, as sombras são mais curtas do que no inverno. Qual fenômeno astronômico explica melhor essa variação sazonal no comprimento das sombras?",
+                options: [
+                    "A inclinação do eixo terrestre e o movimento de translação",
+                    "A variação da distância entre a Terra e o Sol ao longo do ano",
+                    "O movimento de precessão do eixo terrestre",
+                    "A mudança na velocidade de rotação da Terra nas diferentes estações"
+                ],
+                correctIndex: 0,
+                explanation: "A inclinação do eixo terrestre (23,5°) combinada com o movimento de translação ao redor do Sol faz com que a altura do Sol no céu ao meio-dia varie ao longo do ano, resultando em sombras mais curtas no verão (quando o Sol está mais alto) e mais longas no inverno."
+            },
+            // Aula 3: Rotação e Precessão
+            {
+                theme: "Rotação e Precessão",
+                question: "Em um experimento com um globo terrestre e uma lanterna, estudantes observam que a rotação da Terra explica a sucessão de dias e noites. Ao inclinarem o eixo do globo, notam que a incidência de luz solar varia conforme a latitude. Qual fenômeno NÃO está diretamente relacionado à rotação terrestre?",
+                options: [
+                    "A formação de ventos alísios e correntes oceânicas",
+                    "A diferença de fusos horários ao redor do mundo",
+                  "A ocorrência de estações do ano em hemisférios opostos",
+                    "A aparente movimentação diária do Sol de leste para oeste"
+                ],
+                correctIndex: 2,
+                explanation: "As estações do ano são causadas principalmente pela combinação da translação terrestre e da inclinação do eixo de rotação, não apenas pela rotação. A rotação explica o ciclo dia-noite, fusos horários e a movimentação aparente do Sol."
+            },
+            // Aula 4: Translação
+            {
+                theme: "Translação",
+                question: "Um astrônomo amador observa que a constelação de Escorpião é visível no céu noturno durante o inverno em sua cidade, mas não durante o verão. Considerando que essa variação ocorre anualmente de forma previsível, qual movimento celestial explica melhor essa mudança?",
+                options: [
+                    "O movimento de translação da Terra ao redor do Sol",
+                    "O movimento de rotação da Terra em torno de seu próprio eixo",
+                    "O movimento de precessão do eixo terrestre",
+                    "A variação da inclinação axial da Terra ao longo do ano"
+                ],
+                correctIndex: 0,
+                explanation: "O movimento de translação da Terra ao redor do Sol faz com que diferentes constelações sejam visíveis em diferentes épocas do ano, à medida que nossa posição orbital muda e oferece diferentes perspectivas do céu noturno."
+            },
+            // Aula 5: Inclinação do Eixo
+            {
+                theme: "Inclinação do Eixo",
+                question: "Em uma viagem à Noruega no mês de junho, um turista brasileiro fica impressionado ao perceber que o Sol ainda está visível às 23h. Enquanto isso, no mesmo horário, no Brasil já está escuro há várias horas. Qual característica da Terra explica melhor essa diferença na duração do dia?",
+                options: [
+                    "A inclinação do eixo terrestre que afeta diferentemente as latitudes",
+                    "A forma elíptica da órbita terrestre ao redor do Sol",
+                    "A diferença de altitude entre a Noruega e o Brasil",
+                    "A velocidade de rotação variável da Terra em diferentes latitudes"
+                ],
+                correctIndex: 0,
+                explanation: "A inclinação do eixo terrestre (23,5°) faz com que, durante o verão no hemisfério norte, locais em altas latitudes (como a Noruega) experimentem dias mais longos e noites mais curtas, podendo chegar ao fenômeno do 'Sol da meia-noite'."
+            },
+            // Aula 6: Estações do Ano
+            {
+                theme: "Estações do Ano",
+                question: "Um estudante brasileiro conversa com um colega australiano em julho. Enquanto o brasileiro descreve dias frios e secos típicos do inverno, o australiano comenta sobre o clima frio e chuvoso do inverno na Austrália. Considerando que ambos estão descrevendo condições climáticas de julho corretamente, qual afirmação explica essa aparente contradição?",
+                options: [
+                    "Os hemisférios norte e sul experimentam estações opostas devido à inclinação axial",
+                    "A Austrália está mais próxima do Sol durante o inverno australiano",
+                    "O eixo de rotação da Terra inverte sua inclinação a cada seis meses",
+                    "A diferença de altitude entre os países altera a percepção das estações"
+                ],
+                correctIndex: 0,
+                explanation: "Devido à inclinação do eixo terrestre, quando é verão no hemisfério sul é inverno no hemisfério norte, e vice-versa. Em julho, o hemisfério sul está no inverno enquanto o hemisfério norte está no verão."
+            },
+            // Aula 7: Observação da Lua
+            {
+                theme: "Observação da Lua",
+                question: "Em uma comunidade costeira, pescadores observam que as marés são mais intensas (marés de sizígia) durante as luas nova e cheia. Considerando a relação entre a Lua e as marés, qual fenômeno astronômico explica essa variação na amplitude das marés?",
+                options: [
+                    "O alinhamento Sol-Terra-Lua que potencializa a força gravitacional",
+                    "A maior proximidade da Lua com a Terra durante essas fases",
+                    "A variação na reflexão da luz solar pela Lua nessas fases",
+                    "A influência dos ventos solares sobre os oceanos durante essas fases"
+                ],
+                correctIndex: 0,
+                explanation: "Durante as luas nova e cheia, o Sol, a Terra e a Lua estão alinhados, somando-se as forças gravitacionais do Sol e da Lua sobre os oceanos terrestres, resultando em marés mais altas (marés de sizígia)."
+            },
+            // Aula 8: Sistema Sol-Terra-Lua
+            {
+                theme: "Sistema Sol-Terra-Lua",
+                question: "Um grupo de astrônomos amadores planeja observar um eclipse lunar total. Eles sabem que para isso ocorrer, é necessário que a Lua esteja na fase cheia e que haja um alinhamento específico entre os corpos celestes. Por que os eclipses lunares não acontecem em toda lua cheia?",
+                options: [
+                    "Porque a órbita lunar é inclinada em relação ao plano da eclíptica",
+                    "Porque a distância entre a Terra e a Lua varia ao longo do mês",
+                    "Porque a velocidade orbital da Lua não é constante",
+                    "Porque a Lua não reflete luz solar suficiente durante algumas luas cheias"
+                ],
+                correctIndex: 0,
+                explanation: "A órbita da Lua tem uma inclinação de aproximadamente 5° em relação ao plano da eclíptica (plano da órbita da Terra). Por isso, na maioria das luas cheias, a Lua passa acima ou abaixo da sombra da Terra, não ocorrendo eclipse."
+            },
+            // Aula 9: Movimentos da Lua
+            {
+                theme: "Movimentos da Lua",
+                question: "Ao observar a Lua durante um mês, um estudante percebe que sempre vê a mesma face lunar, mas nota variações em sua aparência (fases). Ele se pergunta por que não consegue ver o 'lado oculto' da Lua da Terra. Qual característica do movimento lunar explica este fenômeno?",
+                options: [
+                    "A rotação sincronizada da Lua, que faz seu período de rotação igual ao de translação",
+                    "A inclinação axial da Lua que mantém um hemisfério sempre voltado para a Terra",
+                    "A forma irregular da Lua que impede a rotação completa",
+                    "A interferência gravitacional do Sol que estabiliza a posição lunar"
+                ],
+                correctIndex: 0,
+                explanation: "A Lua apresenta rotação sincronizada, o que significa que seu período de rotação é igual ao seu período de translação ao redor da Terra (cerca de 27,3 dias). Isso faz com que sempre a mesma face esteja voltada para a Terra."
+            },
+            // Aula 10: Fases da Lua
+            {
+                theme: "Fases da Lua",
+                question: "Em uma comunidade agrícola tradicional, os plantios de certas culturas são calendarizados de acordo com as fases da Lua. Os agricultores acreditam que plantas que crescem abaixo do solo devem ser plantadas na lua minguante, enquanto plantas que crescem acima do solo na lua crescente. Do ponto de vista científico, qual fenômeno poderia ter originado essa prática?",
+                options: [
+                    "A variação da luminosidade noturna que afeta os ciclos de crescimento",
+                    "A influência gravitacional lunar sobre a água no solo e nas plantas",
+                    "A tradição cultural sem base em evidências científicas",
+                    "A correlação entre fases lunares e padrões climáticos locais"
+                ],
+                correctIndex: 1,
+                explanation: "Embora controversa, a agricultura lunar baseia-se na hipótese de que a atração gravitacional da Lua (responsável pelas marés) também afeta a água no solo e nas plantas, estimulando o crescimento em diferentes fases. Estudos mostram correlações, mas não causalidade comprovada."
+            }
+        ];
+
+        // Variáveis globais
+        let selectedQuestions = [];
+        let studentAnswers = [];
+        let timers = [];
+        let startTimes = [];
+        
+        // Inicialização
+        window.onload = function() {
+            updateDateTime();
+            setInterval(updateDateTime, 1000);
+            updateTimeCard();
+            selectRandomQuestions();
+            renderQuestions();
+        };
+        
+        // Atualiza data e hora atuais
+        function updateDateTime() {
+            const now = new Date();
+            const options = { 
+                weekday: 'long', 
+                year: 'numeric', 
+                month: 'long', 
+                day: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit'
+            };
+            document.getElementById('currentDateTime').textContent = now.toLocaleDateString('pt-BR', options);
+        }
+        
+        // Atualiza o card do período do dia
+        function updateTimeCard() {
+            const hour = new Date().getHours();
+            const timeCard = document.getElementById('timeCard');
+            const timeIcon = document.getElementById('timeIcon');
+            const periodText = document.getElementById('periodText');
+            const periodDescription = document.getElementById('periodDescription');
+            
+            if (hour >= 5 && hour < 12) {
+                // Manhã
+                timeIcon.textContent = '☀️';
+                periodText.textContent = 'Bom dia!';
+                periodDescription.textContent = 'Você está realizando esta atividade pela manhã.';
+                timeCard.style.backgroundColor = 'rgba(255, 193, 7, 0.2)';
+            } else if (hour >= 12 && hour < 18) {
+                // Tarde
+                timeIcon.textContent = '⛅';
+                periodText.textContent = 'Boa tarde!';
+                periodDescription.textContent = 'Você está realizando esta atividade pela tarde.';
+                timeCard.style.backgroundColor = 'rgba(33, 150, 243, 0.2)';
+            } else {
+                // Noite
+                timeIcon.textContent = '🌙';
+                periodText.textContent = 'Boa noite!';
+                periodDescription.textContent = 'Você está realizando esta atividade pela noite.';
+                timeCard.style.backgroundColor = 'rgba(63, 81, 181, 0.2)';
+            }
+        }
+        
+        // Atualiza informações do aluno
+        function updateStudentInfo() {
+            const select = document.getElementById('studentName');
+            const selectedValue = select.value;
+            const studentNumber = document.getElementById('studentNumber');
+            const studentClass = document.getElementById('studentClass');
+            
+            if (selectedValue) {
+                studentNumber.value = selectedValue;
+                
+                // Verifica se o aluno é do 8º A ou 8º B
+                const optionText = select.options[select.selectedIndex].text;
+                if (optionText.includes('8ºANO A')) {
+                    studentClass.value = '8ºANO A';
+                } else if (optionText.includes('8ºANO B')) {
+                    studentClass.value = '8ºANO B';
+                }
+            } else {
+                studentNumber.value = '';
+                studentClass.value = '';
+            }
+        }
+        
+        // Seleciona questões aleatórias
+        function selectRandomQuestions() {
+            // Para simplificar, estamos usando apenas 10 questões
+            // Em uma implementação real, teríamos um banco maior e sortearíamos 1 de cada tema
+            selectedQuestions = [...questionsBank];
+        }
+        
+        // Renderiza as questões na página
+        function renderQuestions() {
+            const container = document.getElementById('questions-container');
+            container.innerHTML = '';
+            
+            selectedQuestions.forEach((question, index) => {
+                const questionElement = document.createElement('div');
+                questionElement.className = 'question-container';
+                
+                questionElement.innerHTML = `
+                    <div class="question-header">
+                        <div class="question-number">Questão ${index + 1} - ${question.theme}</div>
+                        <div class="timer">
+                            <span class="timer-icon">⏱️</span>
+                            <span id="timer-${index}">00:00</span>
+                        </div>
+                    </div>
+                    <div class="question-text">${question.question}</div>
+                    <div class="options">
+                        ${question.options.map((option, optIndex) => `
+                            <div class="option" onclick="selectOption(${index}, ${optIndex})">
+                                ${String.fromCharCode(65 + optIndex)}) ${option}
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+                
+                container.appendChild(questionElement);
+                startTimes[index] = null;
+                timers[index] = null;
+                studentAnswers[index] = null;
+            });
+        }
+        
+        // Seleciona uma opção de resposta
+        function selectOption(questionIndex, optionIndex) {
+            // Iniciar timer se for a primeira interação
+            if (startTimes[questionIndex] === null) {
+                startTimes[questionIndex] = new Date();
+                startTimer(questionIndex);
+            }
+            
+            // Desselecionar opções anteriores
+            const options = document.querySelectorAll(`#questions-container .question-container:nth-child(${questionIndex + 1}) .option`);
+            options.forEach(opt => opt.classList.remove('selected'));
+            
+            // Selecionar nova opção
+            options[optionIndex].classList.add('selected');
+            
+            // Registrar resposta
+            studentAnswers[questionIndex] = optionIndex;
+        }
+        
+        // Inicia o timer para uma questão
+        function startTimer(questionIndex) {
+            clearInterval(timers[questionIndex]);
+            
+            timers[questionIndex] = setInterval(() => {
+                const now = new Date();
+                const elapsed = Math.floor((now - startTimes[questionIndex]) / 1000);
+                const minutes = Math.floor(elapsed / 60).toString().padStart(2, '0');
+                const seconds = (elapsed % 60).toString().padStart(2, '0');
+                
+                document.getElementById(`timer-${questionIndex}`).textContent = `${minutes}:${seconds}`;
+            }, 1000);
+        }
+        
+        // Submete as respostas
+        function submitAnswers() {
+            // Verificar se todas as questões foram respondidas
+            const unanswered = studentAnswers.filter(answer => answer === null).length;
+            
+            if (unanswered > 0) {
+                alert(`Você ainda não respondeu ${unanswered} questão(ões). Deseja enviar mesmo assim?`);
+            }
+            
+            // Calcular pontuação
+            let score = 0;
+            let feedbackHTML = "<h3>Detalhamento por questão:</h3><ul>";
+            
+            selectedQuestions.forEach((question, index) => {
+                const isCorrect = studentAnswers[index] === question.correctIndex;
+                
+                if (isCorrect) {
+                    score++;
+                }
+                
+                feedbackHTML += `
+                    <li>
+                        <strong>Questão ${index + 1} - ${question.theme}:</strong> 
+                        ${isCorrect ? '✅ Correta' : '❌ Incorreta'}
+                        <div style="margin-left: 20px; margin-top: 5px; font-size: 0.9em;">
+                            <strong>Explicação:</strong> ${question.explanation}
+                        </div>
+                    </li>
+                `;
+            });
+            
+            feedbackHTML += "</ul>";
+            
+            // Parar todos os timers
+            timers.forEach(timer => clearInterval(timer));
+            
+            // Exibir resultados
+            document.getElementById('score').textContent = `${score}/10`;
+            document.getElementById('detailedFeedback').innerHTML = feedbackHTML;
+            
+            if (score >= 7) {
+                document.getElementById('feedbackMessage').textContent = 'Parabéns! Excelente desempenho!';
+            } else if (score >= 5) {
+                document.getElementById('feedbackMessage').textContent = 'Bom trabalho! Continue estudando!';
+            } else {
+                document.getElementById('feedbackMessage').textContent = 'Estude um pouco mais e tente novamente!';
+            }
+            
+            document.getElementById('results').style.display = 'block';
+            
+            // Rolagem suave para os resultados
+            document.getElementById('results').scrollIntoView({ behavior: 'smooth' });
+            
+            // Aqui viria a integração com a planilha do Google Sheets
+            alert(`Sua nota (${score}/10) será registrada no sistema.`);
+        }
+    </script>
+</body>
+</html>
