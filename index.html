@@ -13,6 +13,7 @@
             --dark-color: #0d1430;
             --correct-color: #4caf50;
             --incorrect-color: #f44336;
+            --option-gradient: linear-gradient(135deg, #1a237e, #8bc34a);
         }
         
         * {
@@ -83,6 +84,11 @@
             background-color: white;
         }
         
+        .student-info input {
+            text-align: center;
+            font-weight: bold;
+        }
+        
         .time-card {
             display: flex;
             align-items: center;
@@ -146,6 +152,7 @@
         .question-text {
             margin-bottom: 20px;
             font-size: 1.1rem;
+            line-height: 1.5;
         }
         
         .options {
@@ -155,20 +162,23 @@
         
         .option {
             padding: 15px;
-            border: 1px solid #ddd;
             border-radius: 8px;
             cursor: pointer;
             transition: all 0.2s;
+            background: var(--option-gradient);
+            color: white;
+            font-weight: bold;
+            border: 2px solid transparent;
         }
         
         .option:hover {
-            background-color: #f9f9f9;
-            border-color: #ccc;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
         }
         
         .option.selected {
-            background-color: var(--light-color);
-            border-color: var(--primary-color);
+            border-color: var(--accent-color);
+            box-shadow: 0 0 0 3px rgba(255, 111, 0, 0.3);
         }
         
         .submit-container {
@@ -405,7 +415,7 @@
                 "19": "MUNIQUE CRISTINA LUCAS",
                 "20": "NICOLAS PENTEADO",
                 "23": "PAULO CELSO DA COSTA JUNIOR",
-                "24": "PEDRO HENRIQUE CARLOS LIMA",
+                "24": "PEDRO HENRIQUE CAROS LIMA",
                 "25": "PEDRO HENRIQUE MORAIS AMORIM",
                 "27": "PIETRO RODRIGUES MIRANDA",
                 "28": "RAPHAELLY APARECIDA MARINHO DE OLIVEIRA",
@@ -423,137 +433,137 @@
             }
         };
 
-        // Banco de questões (exemplos para 10 temas)
+        // Banco de questões (exemplos para 10 temas) com enunciados e alternativas mais extensos
         const questionsBank = [
             // Aula 1: Introdução à Astronomia
             {
                 theme: "Introdução à Astronomia",
-                question: "Um grupo de estudantes está analisando como diferentes civilizações antigas utilizavam a astronomia. Eles observam que os maias desenvolveram um calendário extremamente preciso, enquanto os egípcios alinhavam suas pirâmides com estrelas específicas. Qual característica comum a essas civilizações explica o desenvolvimento de conhecimentos astronômicos avançados?",
+                question: "Um grupo de estudantes está analisando como diferentes civilizações antigas utilizavam a astronomia. Eles observam que os maias desenvolveram um calendário extremamente preciso, enquanto os egípcios alinhavam suas pirâmides com estrelas específicas. Além disso, os povos indígenas brasileiros utilizavam constelações para marcar ciclos agrícolas e estações do ano. Qual característica comum a essas civilizações explica o desenvolvimento de conhecimentos astronômicos avançados?",
                 options: [
-                    "A necessidade de prever eventos climáticos para atividades agrícolas",
-                    "O desejo de explorar o espaço e colonizar outros planetas",
-                    "A crença de que a Terra era o centro do universo",
-                    "A influência de visitantes extraterrestres que compartilharam conhecimentos"
+                    "A necessidade de prever eventos climáticos para atividades agrícolas e de sobrevivência, orientando-se pelos ciclos celestes para determinar épocas de plantio, colheita e migração",
+                    "O desejo de explorar o espaço e colonizar outros planetas, investindo em tecnologia para viagens interestelares e descoberta de novos mundos habitáveis",
+                    "A crença de que a Terra era o centro do universo, o que os motivava a estudar os astros para compreender seu papel especial na criação divina",
+                    "A influência de visitantes extraterrestres que compartilharam conhecimentos avançados sobre o cosmos, permitindo o desenvolvimento de calendários precisos e monumentos alinhados com astros"
                 ],
                 correctIndex: 0,
-                explanation: "Civilizações antigas como maias e egípcios desenvolveram conhecimentos astronômicos principalmente para orientar atividades agrícolas, rituais religiosos e calendários, observando os ciclos celestes para prever estações e eventos importantes para sua sobrevivência."
+                explanation: "Civilizações antigas como maias, egípcios e indígenas desenvolveram conhecimentos astronômicos principalmente para orientar atividades agrícolas, rituais religiosos e calendários, observando os ciclos celestes para prever estações e eventos importantes para sua sobrevivência, sem qualquer evidência de influência extraterrestre."
             },
             // Aula 2: Movimentos da Terra
             {
                 theme: "Movimentos da Terra",
-                question: "Um agricultor observa que as sombras projetadas pelas plantas em sua horta variam ao longo do dia e também ao longo do ano. Ele nota que no verão, ao meio-dia, as sombras são mais curtas do que no inverno. Qual fenômeno astronômico explica melhor essa variação sazonal no comprimento das sombras?",
+                question: "Um agricultor observa que as sombras projetadas pelas plantas em sua horta variam ao longo do dia e também ao longo do ano. Ele nota que no verão, ao meio-dia, as sombras são mais curtas do que no inverno. Além disso, percebe que a posição do nascer e do pôr do Sol também muda conforme as estações. Qual fenômeno astronômico explica melhor essa variação sazonal no comprimento das sombras e na trajetória aparente do Sol?",
                 options: [
-                    "A inclinação do eixo terrestre e o movimento de translação",
-                    "A variação da distância entre a Terra e o Sol ao longo do ano",
-                    "O movimento de precessão do eixo terrestre",
-                    "A mudança na velocidade de rotação da Terra nas diferentes estações"
+                    "A inclinação do eixo terrestre em aproximadamente 23,5 graus e o movimento de translação ao redor do Sol, que faz com que os hemisférios recebam incidência solar diferente ao longo do ano",
+                    "A variação da distância entre a Terra e o Sol ao longo do ano, já que a órbita elíptica faz com que nosso planeta se aproxime e se afaste periodicamente do astro rei",
+                    "O movimento de precessão do eixo terrestre, que completa um ciclo a cada 26.000 anos, alterando gradualmente a orientação do eixo de rotação da Terra",
+                    "A mudança na velocidade de rotação da Terra nas diferentes estações, que faz com que os dias sejam mais longos no verão e mais curtos no inverno"
                 ],
                 correctIndex: 0,
-                explanation: "A inclinação do eixo terrestre (23,5°) combinada com o movimento de translação ao redor do Sol faz com que a altura do Sol no céu ao meio-dia varie ao longo do ano, resultando em sombras mais curtas no verão (quando o Sol está mais alto) e mais longas no inverno."
+                explanation: "A inclinação do eixo terrestre (23,5°) combinada com o movimento de translação ao redor do Sol faz com que a altura do Sol no céu ao meio-dia varie ao longo do ano, resultando em sombras mais curtas no verão (quando o Sol está mais alto) e mais longas no inverno. Essa inclinação também explica as variações na posição do nascer e pôr do Sol."
             },
             // Aula 3: Rotação e Precessão
             {
                 theme: "Rotação e Precessão",
-                question: "Em um experimento com um globo terrestre e uma lanterna, estudantes observam que a rotação da Terra explica a sucessão de dias e noites. Ao inclinarem o eixo do globo, notam que a incidência de luz solar varia conforme a latitude. Qual fenômeno NÃO está diretamente relacionado à rotação terrestre?",
+                question: "Em um experimento com um globo terrestre e uma lanterna, estudantes observam que a rotação da Terra explica a sucessão de dias e noites. Ao inclinarem o eixo do globo, notam que a incidência de luz solar varia conforme a latitude. Eles também descobrem que, a longo prazo, a direção para a qual o eixo aponta muda lentamente devido à precessão. Qual fenômeno NÃO está diretamente relacionado à rotação terrestre?",
                 options: [
-                    "A formação de ventos alísios e correntes oceânicas",
-                    "A diferença de fusos horários ao redor do mundo",
-                  "A ocorrência de estações do ano em hemisférios opostos",
-                    "A aparente movimentação diária do Sol de leste para oeste"
+                    "A formação de ventos alísios e correntes oceânicas, resultante do efeito Coriolis que desvia os movimentos na superfície terrestre",
+                    "A diferença de fusos horários ao redor do mundo, que permite que diferentes regiões experimentem horários distintos baseados na posição solar",
+                    "A ocorrência de estações do ano em hemisférios opostos, causada principalmente pela combinação da translação com a inclinação axial permanente",
+                    "A aparente movimentação diária do Sol de leste para oeste, que na verdade é resultado do movimento de rotação terrestre no sentido oeste-leste"
                 ],
                 correctIndex: 2,
-                explanation: "As estações do ano são causadas principalmente pela combinação da translação terrestre e da inclinação do eixo de rotação, não apenas pela rotação. A rotação explica o ciclo dia-noite, fusos horários e a movimentação aparente do Sol."
+                explanation: "As estações do ano são causadas principalmente pela combinação da translação terrestre e da inclinação do eixo de rotação, não apenas pela rotação. A rotação explica o ciclo dia-noite, fusos horários, a movimentação aparente do Sol e a deflexão dos ventos e correntes oceânicas (efeito Coriolis)."
             },
             // Aula 4: Translação
             {
                 theme: "Translação",
-                question: "Um astrônomo amador observa que a constelação de Escorpião é visível no céu noturno durante o inverno em sua cidade, mas não durante o verão. Considerando que essa variação ocorre anualmente de forma previsível, qual movimento celestial explica melhor essa mudança?",
+                question: "Um astrônomo amador observa que a constelação de Escorpião é visível no céu noturno durante o inverno em sua cidade, mas não durante o verão. Considerando que essa variação ocorre anualmente de forma previsível, e que outras constelações também aparecem em épocas específicas, qual movimento celestial explica melhor essa mudança sazonal no céu noturno?",
                 options: [
-                    "O movimento de translação da Terra ao redor do Sol",
-                    "O movimento de rotação da Terra em torno de seu próprio eixo",
-                    "O movimento de precessão do eixo terrestre",
-                    "A variação da inclinação axial da Terra ao longo do ano"
+                    "O movimento de translação da Terra ao redor do Sol, que faz com que nosso planeta ocupe diferentes posições em sua órbita, oferecendo diferentes perspectivas do espaço ao longo do ano",
+                    "O movimento de rotação da Terra em torno de seu próprio eixo, responsável pela sucessão de dias e noites e pelo movimento aparente diário das estrelas no céu",
+                    "O movimento de precessão do eixo terrestre, que altera lentamente a estrela polar e a orientação do eixo em relação às constelações ao longo de milênios",
+                    "A variação da inclinação axial da Terra ao longo do ano, que modifica a forma como vemos as constelações conforme as estações se alternam"
                 ],
                 correctIndex: 0,
-                explanation: "O movimento de translação da Terra ao redor do Sol faz com que diferentes constelações sejam visíveis em diferentes épocas do ano, à medida que nossa posição orbital muda e oferece diferentes perspectivas do céu noturno."
+                explanation: "O movimento de translação da Terra ao redor do Sol faz com que diferentes constelações sejam visíveis em diferentes épocas do ano, à medida que nossa posição orbital muda e oferece diferentes perspectivas do céu noturno. É como se estivéssemos em diferentes assentos em um teatro ao longo do ano, vendo diferentes partes do palco cósmico."
             },
             // Aula 5: Inclinação do Eixo
             {
                 theme: "Inclinação do Eixo",
-                question: "Em uma viagem à Noruega no mês de junho, um turista brasileiro fica impressionado ao perceber que o Sol ainda está visível às 23h. Enquanto isso, no mesmo horário, no Brasil já está escuro há várias horas. Qual característica da Terra explica melhor essa diferença na duração do dia?",
+                question: "Em uma viagem à Noruega no mês de junho, um turista brasileiro fica impressionado ao perceber que o Sol ainda está visível às 23h. Enquanto isso, no mesmo horário, no Brasil já está escuro há várias horas. Ele também observa que, no inverno norueguês, a situação se inverte, com dias muito curtos e noites prolongadas. Qual característica da Terra explica melhor essa diferença na duração do dia entre diferentes latitudes?",
                 options: [
-                    "A inclinação do eixo terrestre que afeta diferentemente as latitudes",
-                    "A forma elíptica da órbita terrestre ao redor do Sol",
-                    "A diferença de altitude entre a Noruega e o Brasil",
-                    "A velocidade de rotação variável da Terra em diferentes latitudes"
+                    "A inclinação do eixo terrestre que afeta diferentemente as latitudes, fazendo com que regiões próximas aos polos experimentem variações extremas na duração do dia ao longo do ano",
+                    "A forma elíptica da órbita terrestre ao redor do Sol, que faz com que a Terra se mova mais rapidamente no periélio e mais lentamente no afélio",
+                    "A diferença de altitude entre a Noruega e o Brasil, já que países em maiores altitudes experimentam durações diferentes de luz solar",
+                    "A velocidade de rotação variável da Terra em diferentes latitudes, que é mais lenta próximo aos polos e mais rápida no equador"
                 ],
                 correctIndex: 0,
-                explanation: "A inclinação do eixo terrestre (23,5°) faz com que, durante o verão no hemisfério norte, locais em altas latitudes (como a Noruega) experimentem dias mais longos e noites mais curtas, podendo chegar ao fenômeno do 'Sol da meia-noite'."
+                explanation: "A inclinação do eixo terrestre (23,5°) faz com que, durante o verão no hemisfério norte, locais em altas latitudes (como a Noruega) experimentem dias mais longos e noites mais curtas, podendo chegar ao fenômeno do 'Sol da meia-noite'. No inverno, a situação se inverte, com noites prolongadas. Próximo ao equador (como no Brasil), a duração do dia e da noite permanece relativamente constante ao longo do ano."
             },
             // Aula 6: Estações do Ano
             {
                 theme: "Estações do Ano",
-                question: "Um estudante brasileiro conversa com um colega australiano em julho. Enquanto o brasileiro descreve dias frios e secos típicos do inverno, o australiano comenta sobre o clima frio e chuvoso do inverno na Austrália. Considerando que ambos estão descrevendo condições climáticas de julho corretamente, qual afirmação explica essa aparente contradição?",
+                question: "Um estudante brasileiro conversa com um colega australiano em julho. Enquanto o brasileiro descreve dias frios e secos típicos do inverno, o australiano comenta sobre o clima frio e chuvoso do inverno na Austrália. Considerando que ambos estão descrevendo condições climáticas de julho corretamente, e que em dezembro as situações se invertem, qual afirmação explica essa aparente contradição?",
                 options: [
-                    "Os hemisférios norte e sul experimentam estações opostas devido à inclinação axial",
-                    "A Austrália está mais próxima do Sol durante o inverno australiano",
-                    "O eixo de rotação da Terra inverte sua inclinação a cada seis meses",
-                    "A diferença de altitude entre os países altera a percepção das estações"
+                    "Os hemisférios norte e sul experimentam estações opostas devido à inclinação axial da Terra, fazendo com que quando é inverno no Brasil (hemisfério sul) seja verão na Europa (hemisfério norte)",
+                    "A Austrália está mais próxima do Sol durante o inverno australiano, o que ameniza as temperaturas, enquanto o Brasil está mais distante durante seu inverno, intensificando o frio",
+                    "O eixo de rotação da Terra inverte sua inclinação a cada seis meses, alternando quais hemisférios recebem mais luz solar direta em diferentes épocas do ano",
+                    "A diferença de altitude entre os países altera a percepção das estações, já que a Austrália possui maior altitude média que o Brasil, modificando as características climáticas"
                 ],
                 correctIndex: 0,
-                explanation: "Devido à inclinação do eixo terrestre, quando é verão no hemisfério sul é inverno no hemisfério norte, e vice-versa. Em julho, o hemisfério sul está no inverno enquanto o hemisfério norte está no verão."
+                explanation: "Devido à inclinação do eixo terrestre, quando é verão no hemisfério sul é inverno no hemisfério norte, e vice-versa. Em julho, o hemisfério sul está no inverno enquanto o hemisfério norte está no verão. Em dezembro, ocorre o oposto. A distância orbital varia pouco e não explica as estações, e o eixo terrestre mantém sua inclinação constante ao longo do ano."
             },
             // Aula 7: Observação da Lua
             {
                 theme: "Observação da Lua",
-                question: "Em uma comunidade costeira, pescadores observam que as marés são mais intensas (marés de sizígia) durante as luas nova e cheia. Considerando a relação entre a Lua e as marés, qual fenômeno astronômico explica essa variação na amplitude das marés?",
+                question: "Em uma comunidade costeira, pescadores observam que as marés são mais intensas (marés de sizígia) durante as luas nova e cheia. Eles também notam que as marés são mais suaves (marés de quadratura) durante as luas quarto-crescente e minguante. Considerando a relação entre a Lua, o Sol e as marés, qual fenômeno astronômico explica essa variação na amplitude das marés?",
                 options: [
-                    "O alinhamento Sol-Terra-Lua que potencializa a força gravitacional",
-                    "A maior proximidade da Lua com a Terra durante essas fases",
-                    "A variação na reflexão da luz solar pela Lua nessas fases",
-                    "A influência dos ventos solares sobre os oceanos durante essas fases"
+                    "O alinhamento Sol-Terra-Lua (na lua cheia) ou Sol-Lua-Terra (na lua nova), que potencializa a força gravitacional sobre os oceanos, criando marés mais altas e mais baixas",
+                    "A maior proximidade da Lua com a Terra durante essas fases, que intensifica a atração gravitacional lunar sobre as águas oceânicas, elevando o nível do mar",
+                    "A variação na reflexão da luz solar pela Lua nessas fases, que aquece diferentemente a superfície terrestre, alterando a evaporação e consequentemente o nível dos oceanos",
+                    "A influência dos ventos solares sobre os oceanos durante essas fases, que pressionam a superfície marinha, causando variações significativas no nível da água"
                 ],
                 correctIndex: 0,
-                explanation: "Durante as luas nova e cheia, o Sol, a Terra e a Lua estão alinhados, somando-se as forças gravitacionais do Sol e da Lua sobre os oceanos terrestres, resultando em marés mais altas (marés de sizígia)."
+                explanation: "Durante as luas nova e cheia, o Sol, a Terra e a Lua estão alinhados (em conjunção e oposição, respectivamente), somando-se as forças gravitacionais do Sol e da Lua sobre os oceanos terrestres, resultando em marés mais altas (marés de sizígia). Nas luas quarto-crescente e minguante, as forças gravitacionais do Sol e da Lua atuam em direções perpendiculares, parcialmente se anulando e resultando em marés de menor amplitude (marés de quadratura)."
             },
             // Aula 8: Sistema Sol-Terra-Lua
             {
                 theme: "Sistema Sol-Terra-Lua",
-                question: "Um grupo de astrônomos amadores planeja observar um eclipse lunar total. Eles sabem que para isso ocorrer, é necessário que a Lua esteja na fase cheia e que haja um alinhamento específico entre os corpos celestes. Por que os eclipses lunares não acontecem em toda lua cheia?",
+                question: "Um grupo de astrônomos amadores planeja observar um eclipse lunar total. Eles sabem que para isso ocorrer, é necessário que a Lua esteja na fase cheia e que haja um alinhamento específico entre os corpos celestes. Eles também compreendem que os eclipses solares ocorrem na lua nova. Por que os eclipses lunares não acontecem em toda lua cheia, e os solares não ocorrem em toda lua nova?",
                 options: [
-                    "Porque a órbita lunar é inclinada em relação ao plano da eclíptica",
-                    "Porque a distância entre a Terra e a Lua varia ao longo do mês",
-                    "Porque a velocidade orbital da Lua não é constante",
-                    "Porque a Lua não reflete luz solar suficiente durante algumas luas cheias"
+                    "Porque a órbita lunar é inclinada em aproximadamente 5 graus em relação ao plano da eclíptica, fazendo com que na maioria das luas cheias e novas a Lua passe acima ou abaixo do alinhamento perfeito necessário para um eclipse",
+                    "Porque a distância entre a Terra e a Lua varia ao longo do mês, e apenas quando a Lua está em seu ponto mais próximo (perigeu) é que ocorrem os eclipses, tanto lunares quanto solares",
+                    "Porque a velocidade orbital da Lua não é constante, acelerando no perigeu e desacelerando no apogeu, o que impede que a maioria dos alinhamentos resulte em eclipses",
+                    "Porque a Lua não reflete luz solar suficiente durante algumas luas cheias, e não projeta sombra suficiente durante algumas luas novas, impedindo a ocorrência de eclipses"
                 ],
                 correctIndex: 0,
-                explanation: "A órbita da Lua tem uma inclinação de aproximadamente 5° em relação ao plano da eclíptica (plano da órbita da Terra). Por isso, na maioria das luas cheias, a Lua passa acima ou abaixo da sombra da Terra, não ocorrendo eclipse."
+                explanation: "A órbita da Lua tem uma inclinação de aproximadamente 5° em relação ao plano da eclíptica (plano da órbita da Terra). Por isso, na maioria das luas cheias, a Lua passa acima ou abaixo da sombra da Terra, não ocorrendo eclipse lunar. Da mesma forma, na maioria das luas novas, a Lua passa acima ou abaixo do Sol, não ocorrendo eclipse solar. Os eclipses só ocorrem quando a Lua está próxima dos nodos (pontos onde sua órbita cruza a eclíptica) durante a lua cheia (eclipse lunar) ou nova (eclipse solar)."
             },
             // Aula 9: Movimentos da Lua
             {
                 theme: "Movimentos da Lua",
-                question: "Ao observar a Lua durante um mês, um estudante percebe que sempre vê a mesma face lunar, mas nota variações em sua aparência (fases). Ele se pergunta por que não consegue ver o 'lado oculto' da Lua da Terra. Qual característica do movimento lunar explica este fenômeno?",
+                question: "Ao observar a Lua durante um mês, um estudante percebe que sempre vê a mesma face lunar, mas nota variações em sua aparência (fases). Ele se pergunta por que não consegue ver o 'lado oculto' da Lua da Terra. Pesquisando, descobre que a Lua realiza múltiplos movimentos, incluindo rotação, translação e revolução com a Terra ao redor do Sol. Qual característica do movimento lunar explica este fenômeno de sempre vermos a mesma face?",
                 options: [
-                    "A rotação sincronizada da Lua, que faz seu período de rotação igual ao de translação",
-                    "A inclinação axial da Lua que mantém um hemisfério sempre voltado para a Terra",
-                    "A forma irregular da Lua que impede a rotação completa",
-                    "A interferência gravitacional do Sol que estabiliza a posição lunar"
+                    "A rotação sincronizada da Lua, que faz seu período de rotação ser igual ao seu período de translação ao redor da Terra (aproximadamente 27,3 dias), mantendo sempre a mesma face voltada para nosso planeta",
+                    "A inclinação axial da Lua que mantém um hemisfério sempre voltado para a Terra, similar à forma como Urano gira 'de lado' com uma inclinação extrema em relação ao plano orbital",
+                    "A forma irregular da Lua que impede a rotação completa, travando gravitacionalmente um de seus hemisférios na direção da Terra permanentemente",
+                    "A interferência gravitacional do Sol que estabiliza a posição lunar, forçando a Lua a mostrar sempre a mesma face para a Terra através de efeitos de maré solares"
                 ],
                 correctIndex: 0,
-                explanation: "A Lua apresenta rotação sincronizada, o que significa que seu período de rotação é igual ao seu período de translação ao redor da Terra (cerca de 27,3 dias). Isso faz com que sempre a mesma face esteja voltada para a Terra."
+                explanation: "A Lua apresenta rotação sincronizada, o que significa que seu período de rotação é igual ao seu período de translação ao redor da Terra (cerca de 27,3 dias). Isso faz com que sempre a mesma face esteja voltada para a Terra. Este fenômeno é resultado de bilhões de anos de interação gravitacional (forças de maré) que gradualmente desaceleraram a rotação lunar até sincronizá-la com seu período orbital."
             },
             // Aula 10: Fases da Lua
             {
                 theme: "Fases da Lua",
-                question: "Em uma comunidade agrícola tradicional, os plantios de certas culturas são calendarizados de acordo com as fases da Lua. Os agricultores acreditam que plantas que crescem abaixo do solo devem ser plantadas na lua minguante, enquanto plantas que crescem acima do solo na lua crescente. Do ponto de vista científico, qual fenômeno poderia ter originado essa prática?",
+                question: "Em uma comunidade agrícola tradicional, os plantios de certas culturas são calendarizados de acordo com as fases da Lua. Os agricultores acreditam que plantas que crescem abaixo do solo (como cenouras, batatas e rabanetes) devem ser plantadas na lua minguante, enquanto plantas que crescem acima do solo (como alface, espinafre e milho) na lua crescente. Do ponto de vista científico, qual fenômeno poderia ter originado essa prática amplamente difundida em diversas culturas?",
                 options: [
-                    "A variação da luminosidade noturna que afeta os ciclos de crescimento",
-                    "A influência gravitacional lunar sobre a água no solo e nas plantas",
-                    "A tradição cultural sem base em evidências científicas",
-                    "A correlação entre fases lunares e padrões climáticos locais"
+                    "A variação da luminosidade noturna que afeta os ciclos de crescimento das plantas, já que algumas espécies respondem a diferentes intensidades de luz lunar para germinação e desenvolvimento",
+                    "A influência gravitacional lunar sobre a água no solo e nas plantas, semelhante às marés oceânicas, que poderia afetar a absorção de água e nutrientes em diferentes fases lunares",
+                    "A tradição cultural sem base em evidências científicas, propagada por gerações sem comprovação experimental consistente sobre a real eficácia desta prática agrícola",
+                    "A correlação entre fases lunares e padrões climáticos locais, onde cada fase estaria associada a condições específicas de temperatura, umidade e precipitação favoráveis a diferentes cultivos"
                 ],
                 correctIndex: 1,
-                explanation: "Embora controversa, a agricultura lunar baseia-se na hipótese de que a atração gravitacional da Lua (responsável pelas marés) também afeta a água no solo e nas plantas, estimulando o crescimento em diferentes fases. Estudos mostram correlações, mas não causalidade comprovada."
+                explanation: "Embora controversa, a agricultura lunar baseia-se na hipótese de que a atração gravitacional da Lua (responsável pelas marés) também afeta a água no solo e nas plantas, estimulando o crescimento em diferentes fases. Estudos mostram correlações, mas não causalidade comprovada. A luminosidade lunar é insignificante para a fotossíntese, e as tradições culturais muitas vezes têm origens em observações práticas, mesmo que não totalmente compreendidas pela ciência moderna."
             }
         ];
 
@@ -626,12 +636,16 @@
                 studentNumber.value = selectedValue;
                 
                 // Verifica se o aluno é do 8º A ou 8º B
-                const optionText = select.options[select.selectedIndex].text;
+                const optionText = select.options[select.selectedIndex].parentElement.label;
                 if (optionText.includes('8ºANO A')) {
                     studentClass.value = '8ºANO A';
                 } else if (optionText.includes('8ºANO B')) {
                     studentClass.value = '8ºANO B';
                 }
+                
+                // Centraliza o texto nos campos
+                studentNumber.style.textAlign = 'center';
+                studentClass.style.textAlign = 'center';
             } else {
                 studentNumber.value = '';
                 studentClass.value = '';
@@ -718,7 +732,9 @@
             const unanswered = studentAnswers.filter(answer => answer === null).length;
             
             if (unanswered > 0) {
-                alert(`Você ainda não respondeu ${unanswered} questão(ões). Deseja enviar mesmo assim?`);
+                if (!confirm(`Você ainda não respondeu ${unanswered} questão(ões). Deseja enviar mesmo assim?`)) {
+                    return;
+                }
             }
             
             // Calcular pontuação
