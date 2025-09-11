@@ -14,6 +14,7 @@
             --correct-color: #4caf50;
             --incorrect-color: #f44336;
             --option-gradient: linear-gradient(135deg, #1a237e, #8bc34a);
+            --question-bg: #f5f5f5;
         }
         
         * {
@@ -24,24 +25,28 @@
         }
         
         body {
-            background-color: #f5f5f5;
+            background-color: #f0f0f0;
             color: #333;
             line-height: 1.6;
+            padding: 20px;
         }
         
         .container {
             max-width: 1000px;
             margin: 0 auto;
             padding: 20px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
         }
         
         header {
             background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
             color: white;
             padding: 20px;
-            border-radius: 10px;
+            border-radius: 12px;
             margin-bottom: 20px;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
         }
         
         .school-info {
@@ -55,15 +60,24 @@
         .school-name {
             font-size: 1.4rem;
             font-weight: bold;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3);
+        }
+        
+        .date-time {
+            font-weight: 500;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 8px 15px;
+            border-radius: 20px;
         }
         
         .student-info {
             background-color: rgba(255, 255, 255, 0.15);
             padding: 15px;
-            border-radius: 8px;
+            border-radius: 10px;
             display: flex;
             flex-wrap: wrap;
             gap: 15px;
+            backdrop-filter: blur(5px);
         }
         
         .info-group {
@@ -75,13 +89,15 @@
         label {
             font-size: 0.85rem;
             margin-bottom: 5px;
+            font-weight: 500;
         }
         
         select, input {
-            padding: 8px;
+            padding: 10px;
             border: none;
-            border-radius: 4px;
+            border-radius: 6px;
             background-color: white;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
         }
         
         .student-info input {
@@ -93,136 +109,232 @@
             display: flex;
             align-items: center;
             background-color: rgba(255, 255, 255, 0.2);
-            padding: 10px 15px;
-            border-radius: 8px;
+            padding: 12px 18px;
+            border-radius: 10px;
             margin-top: 10px;
+            backdrop-filter: blur(5px);
         }
         
         .time-icon {
-            font-size: 2rem;
-            margin-right: 10px;
+            font-size: 2.2rem;
+            margin-right: 12px;
+            filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.2));
         }
         
         .instructions {
             background-color: var(--light-color);
-            padding: 15px;
-            border-radius: 8px;
-            margin: 20px 0;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 25px 0;
             border-left: 5px solid var(--accent-color);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
         }
         
+        .instructions h3 {
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+        
+        /* Estilo das questões com fundo cinza claro e efeito 3D */
         .question-container {
-            background-color: white;
-            border-radius: 8px;
-            padding: 20px;
-            margin-bottom: 25px;
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+            background-color: var(--question-bg);
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 30px;
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
             position: relative;
-            border-bottom: 3px solid white;
+            border-bottom: 4px solid #d4d4d4;
+        }
+        
+        /* Efeito 3D na borda inferior */
+        .question-container::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 5%;
+            width: 90%;
+            height: 10px;
+            background: linear-gradient(to bottom, #c1c1c1, #e0e0e0);
+            border-radius: 0 0 8px 8px;
+            z-index: -1;
+            filter: blur(2px);
         }
         
         .question-header {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 15px;
-            padding-bottom: 10px;
-            border-bottom: 1px solid #eee;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #e0e0e0;
         }
         
         .question-number {
             font-weight: bold;
             color: var(--primary-color);
-            font-size: 1.2rem;
+            font-size: 1.3rem;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
         }
         
         .timer {
             background-color: var(--light-color);
-            padding: 5px 10px;
-            border-radius: 20px;
-            font-size: 0.9rem;
+            padding: 8px 15px;
+            border-radius: 25px;
+            font-size: 0.95rem;
             display: flex;
             align-items: center;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            font-weight: 500;
         }
         
         .timer-icon {
-            margin-right: 5px;
+            margin-right: 8px;
         }
         
         .question-text {
-            margin-bottom: 20px;
-            font-size: 1.1rem;
-            line-height: 1.5;
+            margin-bottom: 25px;
+            font-size: 1.15rem;
+            line-height: 1.6;
+            color: #333;
         }
         
         .options {
             display: grid;
-            grid-gap: 12px;
+            grid-gap: 15px;
         }
         
         .option {
-            padding: 15px;
-            border-radius: 8px;
+            display: flex;
+            align-items: flex-start;
+            padding: 18px;
+            border-radius: 10px;
             cursor: pointer;
-            transition: all 0.2s;
+            transition: all 0.3s ease;
             background: var(--option-gradient);
             color: white;
             font-weight: bold;
             border: 2px solid transparent;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
         }
         
         .option:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
         }
         
         .option.selected {
             border-color: var(--accent-color);
-            box-shadow: 0 0 0 3px rgba(255, 111, 0, 0.3);
+            box-shadow: 0 0 0 4px rgba(255, 111, 0, 0.3);
+            transform: translateY(-2px);
+        }
+        
+        /* Estilização dos checkboxes circulares */
+        .option-checkbox {
+            appearance: none;
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            width: 22px;
+            height: 22px;
+            min-width: 22px;
+            border: 2px solid white;
+            border-radius: 50%;
+            margin-right: 15px;
+            position: relative;
+            cursor: pointer;
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+        
+        .option-checkbox:checked {
+            background-color: var(--accent-color);
+            border-color: white;
+        }
+        
+        .option-checkbox:checked::after {
+            content: '';
+            position: absolute;
+            top: 4px;
+            left: 4px;
+            width: 10px;
+            height: 10px;
+            background-color: white;
+            border-radius: 50%;
+        }
+        
+        .option-label {
+            flex: 1;
         }
         
         .submit-container {
             text-align: center;
-            margin-top: 30px;
+            margin-top: 40px;
         }
         
         .submit-btn {
             background: linear-gradient(135deg, var(--secondary-color), var(--primary-color));
             color: white;
             border: none;
-            padding: 12px 30px;
-            border-radius: 30px;
-            font-size: 1.1rem;
+            padding: 15px 40px;
+            border-radius: 35px;
+            font-size: 1.2rem;
             cursor: pointer;
             transition: all 0.3s;
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            font-weight: bold;
         }
         
         .submit-btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+        }
+        
+        .submit-btn:active {
+            transform: translateY(1px);
         }
         
         .results {
             display: none;
             text-align: center;
-            padding: 30px;
+            padding: 40px;
             background-color: white;
-            border-radius: 10px;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-            margin-top: 20px;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+            margin-top: 30px;
+            border-top: 5px solid var(--accent-color);
         }
         
         .score {
-            font-size: 2rem;
+            font-size: 2.5rem;
             font-weight: bold;
             color: var(--primary-color);
-            margin: 15px 0;
+            margin: 20px 0;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.2);
         }
         
         .feedback {
-            margin-top: 20px;
-            font-size: 1.1rem;
+            margin-top: 25px;
+            font-size: 1.15rem;
+            line-height: 1.6;
+        }
+        
+        .loading {
+            display: none;
+            text-align: center;
+            margin: 30px 0;
+        }
+        
+        .loading-spinner {
+            border: 5px solid #f3f3f3;
+            border-top: 5px solid var(--primary-color);
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            animation: spin 1.2s linear infinite;
+            margin: 0 auto 20px;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
         }
         
         @media (max-width: 768px) {
@@ -233,6 +345,18 @@
             .school-info {
                 flex-direction: column;
                 align-items: flex-start;
+                gap: 15px;
+            }
+            
+            .question-header {
+                flex-direction: column;
+                gap: 15px;
+                align-items: flex-start;
+            }
+            
+            .question-container::after {
+                left: 3%;
+                width: 94%;
             }
         }
     </style>
@@ -249,7 +373,8 @@
                 <div class="info-group">
                     <label for="studentName">NOME:</label>
                     <select id="studentName" onchange="updateStudentInfo()">
-                       <optgroup label="8ºANO A">
+                        <option value="">Selecione seu nome</option>
+                        <optgroup label="8ºANO A">
                             <option value="2">ANA BEATRIZ RODRIGUES OLIVEIRA</option>
                             <option value="3">ANA CLARA SOUSA DA COSTA</option>
                             <option value="4">ANA VICTORIA RAGACINI DE OLIVEIRA</option>
@@ -353,6 +478,11 @@
             <button class="submit-btn" onclick="submitAnswers()">Enviar Respostas</button>
         </div>
         
+        <div class="loading" id="loading">
+            <div class="loading-spinner"></div>
+            <p>Registrando nota na planilha...</p>
+        </div>
+        
         <div class="results" id="results">
             <h2>Resultado do Simulado</h2>
             <div class="score" id="score">0/10</div>
@@ -390,7 +520,7 @@
                 "29": "MARCELA ROBERTO DE OLIVEIRA",
                 "31": "MATHEUS TURCHETTO",
                 "32": "OMRAN RASEKH",
-                "33": "PRISCILLA VITORIA MENDES DE OLIVEIRA",
+                "33": "PRISCILLA VITORIA MENDES OF OLIVEIRA",
                 "36": "SARAH VITORIA ALVES OLIVEIRA",
                 "37": "YURI GABRIEL DE MORAES PONGOLINO",
                 "38": "ZAYN AL ABIDIN RASULI",
@@ -414,7 +544,7 @@
                 "19": "MUNIQUE CRISTINA LUCAS",
                 "20": "NICOLAS PENTEADO",
                 "23": "PAULO CELSO DA COSTA JUNIOR",
-                "24": "PEDRO HENRIQUE CAROS LIMA",
+                "24": "PEDRO HENRIQUE CARLOS LIMA",
                 "25": "PEDRO HENRIQUE MORAIS AMORIM",
                 "27": "PIETRO RODRIGUES MIRANDA",
                 "28": "RAPHAELLY APARECIDA MARINHO DE OLIVEIRA",
@@ -437,7 +567,7 @@
             // Aula 1: Introdução à Astronomia
             {
                 theme: "Introdução à Astronomia",
-                question: "Um grupo de estudantes está analisando como diferentes civilizações antigas utilizavam a astronomia. Eles observam que os maias desenvolveram um calendário extremamente preciso, enquanto os egípcios alinhavam suas pirâmides com estrelas específicas. Além disso, os povos indígenas brasileiros utilizavam constelações para marcar ciclos agrícolas e estações do ano. Qual característica comum a essas civilizações explica o desenvolvimento de conhecimentos astronômicos avançados?",
+                question: "Um grupo de estudantes está analisando como diferentes civilizações antigas utilizavam a astronomia. Eles observam que os maias desenvolveram um calendário extremamente preciso, enquanto os egípcios alinhavam suas pirâmides avec estrelas específicas. Além disso, os povos indígenas brasileiros utilizavam constelações para marcar ciclos agrícolas e estações do ano. Qual característica comum a essas civilizações explica o desenvolvimento de conhecimentos astronômicos avançados?",
                 options: [
                     "A necessidade de prever eventos climáticos para atividades agrícolas e de sobrevivência, orientando-se pelos ciclos celestes para determinar épocas de plantio, colheita e migração",
                     "O desejo de explorar o espaço e colonizar outros planetas, investindo em tecnologia para viagens interestelares e descoberta de novos mundos habitáveis",
@@ -450,20 +580,20 @@
             // Aula 2: Movimentos da Terra
             {
                 theme: "Movimentos da Terra",
-                question: "Um agricultor observa que as sombras projetadas pelas plantas em sua horta variam ao longo do dia e também ao longo do ano. Ele nota que no verão, ao meio-dia, as sombras são mais curtas do que no inverno. Além disso, percebe que a posição do nascer e do pôr do Sol também muda conforme as estações. Qual fenômeno astronômico explica melhor essa variação sazonal no comprimento das sombras e na trajetória aparente do Sol?",
+                question: "Um agricultor observa que as sombras projetadas pelas plantas em sua horta variam ao longo do dia e também ao longo do ano. He nota que no verão, ao meio-dia, as sombras são mais curtas do que no inverno. Além disso, percebe que a posição do nascer e do pôr do Sol também muda conforme as estações. Qual fenômeno astronômico explica melhor essa variação sazonal no comprimento das sombras e na trajetória aparente do Sol?",
                 options: [
                     "A inclinação do eixo terrestre em aproximadamente 23,5 graus e o movimento de translação ao redor do Sol, que faz com que os hemisférios recebam incidência solar diferente ao longo do ano",
-                    "A variação da distância entre a Terra e o Sol ao longo do ano, já que a órbita elíptica faz com que nosso planeta se aproxime e se afaste periodicamente do astro rei",
+                    "A variação da distância entre a Terra e o Sol ao longo do ano, já que la órbita elíptica faz com que nosso planeta se aproxime e se afaste periodicamente do astro rei",
                     "O movimento de precessão do eixo terrestre, que completa um ciclo a cada 26.000 anos, alterando gradualmente a orientação do eixo de rotação da Terra",
                     "A mudança na velocidade de rotação da Terra nas diferentes estações, que faz com que os dias sejam mais longos no verão e mais curtos no inverno"
                 ],
                 correctIndex: 0,
-                explanation: "A inclinação do eixo terrestre (23,5°) combinada com o movimento de translação ao redor do Sol faz com que a altura do Sol no céu ao meio-dia varie ao longo do ano, resultando em sombras mais curtas no verão (quando o Sol está mais alto) e mais longas no inverno. Essa inclinação também explica as variações na posição do nascer e pôr do Sol."
+                explanation: "A inclinação do eixo terrestre (23,5°) combinada com o movimento de translação ao redor do Sol faz com que la altura do Sol no céu ao meio-dia varie ao longo do ano, resultando em sombras mais curtas no verão (quando o Sol está mais alto) e mais longas no inverno. Essa inclinação também explica as variações na posição do nascer e pôr do Sol."
             },
             // Aula 3: Rotação e Precessão
             {
                 theme: "Rotação e Precessão",
-                question: "Em um experimento com um globo terrestre e uma lanterna, estudantes observam que a rotação da Terra explica a sucessão de dias e noites. Ao inclinarem o eixo do globo, notam que a incidência de luz solar varia conforme a latitude. Eles também descobrem que, a longo prazo, a direção para a qual o eixo aponta muda lentamente devido à precessão. Qual fenômeno NÃO está diretamente relacionado à rotação terrestre?",
+                question: "Em um experimento com um globo terrestre e uma lanterna, estudantes observam que a rotação da Terra explica a sucessão de dias e noites. Ao inclinarem o eixo do globo, notam que a incidência de luz solar varia conforme a latitude. Eles também descobrem que, a longo prazo, la direção para a qual o eixo aponta muda lentamente devido à precessão. Qual fenômeno NÃO está diretamente relacionado à rotação terrestre?",
                 options: [
                     "A formação de ventos alísios e correntes oceânicas, resultante do efeito Coriolis que desvia os movimentos na superfície terrestre",
                     "A diferença de fusos horários ao redor do mundo, que permite que diferentes regiões experimentem horários distintos baseados na posição solar",
@@ -476,7 +606,7 @@
             // Aula 4: Translação
             {
                 theme: "Translação",
-                question: "Um astrônomo amador observa que a constelação de Escorpião é visível no céu noturno durante o inverno em sua cidade, mas não durante o verão. Considerando que essa variação ocorre anualmente de forma previsível, e que outras constelações também aparecem em épocas específicas, qual movimento celestial explica melhor essa mudança sazonal no céu noturno?",
+                question: "Um astrônomo amador observa que la constelação de Escorpião é visível no céu noturno durante o inverno em sua cidade, mas não durante o verão. Considerando que essa variação ocorre anualmente de forma previsível, e que outras constelações também aparecem em épocas específicas, qual movimento celestial explica melhor essa mudança sazonal no céu noturno?",
                 options: [
                     "O movimento de translação da Terra ao redor do Sol, que faz com que nosso planeta ocupe diferentes posições em sua órbita, oferecendo diferentes perspectivas do espaço ao longo do ano",
                     "O movimento de rotação da Terra em torno de seu próprio eixo, responsável pela sucessão de dias e noites e pelo movimento aparente diário das estrelas no céu",
@@ -507,7 +637,7 @@
                     "Os hemisférios norte e sul experimentam estações opostas devido à inclinação axial da Terra, fazendo com que quando é inverno no Brasil (hemisfério sul) seja verão na Europa (hemisfério norte)",
                     "A Austrália está mais próxima do Sol durante o inverno australiano, o que ameniza as temperaturas, enquanto o Brasil está mais distante durante seu inverno, intensificando o frio",
                     "O eixo de rotação da Terra inverte sua inclinação a cada seis meses, alternando quais hemisférios recebem mais luz solar direta em diferentes épocas do ano",
-                    "A diferença de altitude entre os países altera a percepção das estações, já que a Austrália possui maior altitude média que o Brasil, modificando as características climáticas"
+                    "A diferença de altitude entre os países altera a percepção das estações, já que la Austrália possui maior altitude média que o Brasil, modificando as características climáticas"
                 ],
                 correctIndex: 0,
                 explanation: "Devido à inclinação do eixo terrestre, quando é verão no hemisfério sul é inverno no hemisfério norte, e vice-versa. Em julho, o hemisfério sul está no inverno enquanto o hemisfério norte está no verão. Em dezembro, ocorre o oposto. A distância orbital varia pouco e não explica as estações, e o eixo terrestre mantém sua inclinação constante ao longo do ano."
@@ -515,7 +645,7 @@
             // Aula 7: Observação da Lua
             {
                 theme: "Observação da Lua",
-                question: "Em uma comunidade costeira, pescadores observam que as marés são mais intensas (marés de sizígia) durante as luas nova e cheia. Eles também notam que as marés são mais suaves (marés de quadratura) durante as luas quarto-crescente e minguante. Considerando a relação entre a Lua, o Sol e as marés, qual fenômeno astronômico explica essa variação na amplitude das marés?",
+                question: "Em uma comunidade costeira, pescadores observam que as marés são mais intensas (marés de sizígia) durante as luas nova e cheia. Eles também notam que as marés são mais suaves (marés de quadratura) durante as luas quarto-crescente e minguante. Considerando a relação entre la Lua, o Sol e as marés, qual fenômeno astronômico explica essa variação na amplitude das marés?",
                 options: [
                     "O alinhamento Sol-Terra-Lua (na lua cheia) ou Sol-Lua-Terra (na lua nova), que potencializa a força gravitacional sobre os oceanos, criando marés mais altas e mais baixas",
                     "A maior proximidade da Lua com a Terra durante essas fases, que intensifica a atração gravitacional lunar sobre as águas oceânicas, elevando o nível do mar",
@@ -523,7 +653,7 @@
                     "A influência dos ventos solares sobre os oceanos durante essas fases, que pressionam a superfície marinha, causando variações significativas no nível da água"
                 ],
                 correctIndex: 0,
-                explanation: "Durante as luas nova e cheia, o Sol, a Terra e a Lua estão alinhados (em conjunção e oposição, respectivamente), somando-se as forças gravitacionais do Sol e da Lua sobre os oceanos terrestres, resultando em marés mais altas (marés de sizígia). Nas luas quarto-crescente e minguante, as forças gravitacionais do Sol e da Lua atuam em direções perpendiculares, parcialmente se anulando e resultando em marés de menor amplitude (marés de quadratura)."
+                explanation: "Durante as luas nova e cheia, o Sol, a Terra e la Lua estão alinhados (em conjunção e oposição, respectivamente), somando-se as forças gravitacionais do Sol e da Lua sobre os oceanos terrestres, resultando em marés mais altas (marés de sizígia). Nas luas quarto-crescente e minguante, as forças gravitacionais do Sol e da Lua atuam em direções perpendiculares, parcialmente se anulando e resultando in marés de menor amplitude (marés de quadratura)."
             },
             // Aula 8: Sistema Sol-Terra-Lua
             {
@@ -531,9 +661,9 @@
                 question: "Um grupo de astrônomos amadores planeja observar um eclipse lunar total. Eles sabem que para isso ocorrer, é necessário que a Lua esteja na fase cheia e que haja um alinhamento específico entre os corpos celestes. Eles também compreendem que os eclipses solares ocorrem na lua nova. Por que os eclipses lunares não acontecem em toda lua cheia, e os solares não ocorrem em toda lua nova?",
                 options: [
                     "Porque a órbita lunar é inclinada em aproximadamente 5 graus em relação ao plano da eclíptica, fazendo com que na maioria das luas cheias e novas a Lua passe acima ou abaixo do alinhamento perfeito necessário para um eclipse",
-                    "Porque a distância entre a Terra e a Lua varia ao longo do mês, e apenas quando a Lua está em seu ponto mais próximo (perigeu) é que ocorrem os eclipses, tanto lunares quanto solares",
+                    "Porque a distância entre a Terra e la Lua varia ao longo do mês, e apenas quando a Lua está em seu ponto mais próximo (perigeu) é que ocorrem os eclipses, tanto lunares quanto solares",
                     "Porque a velocidade orbital da Lua não é constante, acelerando no perigeu e desacelerando no apogeu, o que impede que a maioria dos alinhamentos resulte em eclipses",
-                    "Porque a Lua não reflete luz solar suficiente durante algumas luas cheias, e não projeta sombra suficiente durante algumas luas novas, impedindo a ocorrência de eclipses"
+                    "Porque a Lua não reflete luz solar suficiente durante algumas luas cheias, e não projeta sombra suficiente durante algumas luas novas, impedindo la ocorrência de eclipses"
                 ],
                 correctIndex: 0,
                 explanation: "A órbita da Lua tem uma inclinação de aproximadamente 5° em relação ao plano da eclíptica (plano da órbita da Terra). Por isso, na maioria das luas cheias, a Lua passa acima ou abaixo da sombra da Terra, não ocorrendo eclipse lunar. Da mesma forma, na maioria das luas novas, a Lua passa acima ou abaixo do Sol, não ocorrendo eclipse solar. Os eclipses só ocorrem quando a Lua está próxima dos nodos (pontos onde sua órbita cruza a eclíptica) durante a lua cheia (eclipse lunar) ou nova (eclipse solar)."
@@ -541,10 +671,10 @@
             // Aula 9: Movimentos da Lua
             {
                 theme: "Movimentos da Lua",
-                question: "Ao observar a Lua durante um mês, um estudante percebe que sempre vê a mesma face lunar, mas nota variações em sua aparência (fases). Ele se pergunta por que não consegue ver o 'lado oculto' da Lua da Terra. Pesquisando, descobre que a Lua realiza múltiplos movimentos, incluindo rotação, translação e revolução com a Terra ao redor do Sol. Qual característica do movimento lunar explica este fenômeno de sempre vermos a mesma face?",
+                question: "Ao observar a Lua durante um mês, um estudante percebe que sempre vê a mesma face lunar, mais nota variações em sua aparência (fases). Ele se pergunta por que não consegue ver o 'lado oculto' da Lua da Terra. Pesquisando, descobre que a Lua realiza múltiplos movimentos, incluindo rotação, translação e revolução com a Terra ao redor do Sol. Qual característica do movimento lunar explica este fenômeno de sempre vermos a mesma face?",
                 options: [
                     "A rotação sincronizada da Lua, que faz seu período de rotação ser igual ao seu período de translação ao redor da Terra (aproximadamente 27,3 dias), mantendo sempre a mesma face voltada para nosso planeta",
-                    "A inclinação axial da Lua que mantém um hemisfério sempre voltado para a Terra, similar à forma como Urano gira 'de lado' com uma inclinação extrema em relação ao plano orbital",
+                    "A inclinação axial da Lua que mantém um hemisfério sempre voltado para la Terra, similar à forma como Urano gira 'de lado' com uma inclinação extrema em relação ao plano orbital",
                     "A forma irregular da Lua que impede a rotação completa, travando gravitacionalmente um de seus hemisférios na direção da Terra permanentemente",
                     "A interferência gravitacional do Sol que estabiliza a posição lunar, forçando a Lua a mostrar sempre a mesma face para a Terra através de efeitos de maré solares"
                 ],
@@ -679,7 +809,8 @@
                     <div class="options">
                         ${question.options.map((option, optIndex) => `
                             <div class="option" onclick="selectOption(${index}, ${optIndex})">
-                                ${String.fromCharCode(65 + optIndex)}) ${option}
+                                <input type="radio" name="question-${index}" class="option-checkbox" id="q${index}-opt${optIndex}">
+                                <label for="q${index}-opt${optIndex}" class="option-label">${String.fromCharCode(65 + optIndex)}) ${option}</label>
                             </div>
                         `).join('')}
                     </div>
@@ -706,6 +837,9 @@
             
             // Selecionar nova opção
             options[optionIndex].classList.add('selected');
+            
+            // Marcar o checkbox correspondente
+            document.getElementById(`q${questionIndex}-opt${optionIndex}`).checked = true;
             
             // Registrar resposta
             studentAnswers[questionIndex] = optionIndex;
@@ -780,13 +914,52 @@
             // Rolagem suave para os resultados
             document.getElementById('results').scrollIntoView({ behavior: 'smooth' });
             
-            // Aqui viria a integração com a planilha do Google Sheets
-            alert(`Sua nota (${score}/10) será registrada no sistema.`);
+            // Registrar a nota na planilha
+            registerScoreInSpreadsheet(score);
+        }
+        
+        // Registra a nota na planilha do Google Sheets
+        function registerScoreInSpreadsheet(score) {
+            const studentNameSelect = document.getElementById('studentName');
+            const studentName = studentNameSelect.options[studentNameSelect.selectedIndex].text;
+            const studentNumber = document.getElementById('studentNumber').value;
+            const studentClass = document.getElementById('studentClass').value;
+            
+            if (!studentName || studentName === "Selecione seu nome") {
+                alert("Por favor, selecione seu nome antes de enviar.");
+                return;
+            }
+            
+            // Mostrar loading
+            document.getElementById('loading').style.display = 'block';
+            
+            // Fazer uma requisição para o Google Apps Script
+            const scriptURL = 'https://script.google.com/macros/s/AKfycbx3-yJtVu6t5aQpG9zJQeHqHhqQlE6l6q6X6q6X6q6X6q6X6q6X6q6/exec';
+            
+            const formData = new FormData();
+            formData.append('studentName', studentName);
+            formData.append('studentNumber', studentNumber);
+            formData.append('studentClass', studentClass);
+            formData.append('score', score);
+            
+            fetch(scriptURL, {
+                method: 'POST',
+                body: formData
+            })
+            .then(response => response.json())
+            .then(data => {
+                document.getElementById('loading').style.display = 'none';
+                if (data.success) {
+                    alert('Nota registrada com sucesso na planilha!');
+                } else {
+                    alert('Erro ao registrar nota: ' + data.message);
+                }
+            })
+            .catch(error => {
+                document.getElementById('loading').style.display = 'none';
+                alert('Erro ao conectar com o servidor: ' + error.message);
+            });
         }
     </script>
 </body>
 </html>
-
-
-
-
